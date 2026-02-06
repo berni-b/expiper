@@ -1,0 +1,42 @@
+# Claude Code
+.claude
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+
+# Terraform
+*.tfstate
+*.tfstate.*
+.terraform/
+.terraform.lock.hcl
+terraform.tfvars
+*.tfplan
+crash.log
+
+# Secrets / credentials
+.env
+*.pem
+*.key
+credentials.json
+service-account*.json
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Data (keep structure, ignore large files)
+data/*.csv
+data/*.parquet
+data/*.json
+!data/.gitkeep

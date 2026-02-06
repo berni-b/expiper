@@ -1,0 +1,385 @@
+<mxfile host="app.diagrams.net" modified="2026-02-06T00:00:00.000Z" agent="Claude Code" version="24.0.0" type="device">
+  <diagram id="ml-experiment-pipeline" name="ML Experiment Tracking Pipeline">
+    <mxGraphModel dx="1800" dy="1200" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- ========================== -->
+        <!-- TITLE                      -->
+        <!-- ========================== -->
+        <mxCell id="title" value="EXpiper — ML Experiment Tracking Pipeline" style="text;html=1;align=center;verticalAlign=middle;fontSize=22;fontStyle=1;fontColor=#1A1A2E;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="400" y="20" width="800" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="subtitle" value="GCP Vertex AI  ·  Kubeflow Pipelines  ·  Cloud-native MLOps" style="text;html=1;align=center;verticalAlign=middle;fontSize=12;fontColor=#666666;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="400" y="55" width="800" height="25" as="geometry"/>
+        </mxCell>
+
+        <!-- ========================== -->
+        <!-- SWIM-LANE: DATA SOURCES    -->
+        <!-- ========================== -->
+        <mxCell id="lane_data" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3E5F5;strokeColor=#CE93D8;arcSize=6;dashed=1;opacity=40;" vertex="1" parent="1">
+          <mxGeometry x="40" y="100" width="250" height="500" as="geometry"/>
+        </mxCell>
+        <mxCell id="lane_data_label" value="DATA SOURCES" style="text;html=1;align=center;fontStyle=1;fontSize=11;fontColor=#7B1FA2;" vertex="1" parent="1">
+          <mxGeometry x="90" y="108" width="150" height="20" as="geometry"/>
+        </mxCell>
+
+        <!-- GCS Raw Data -->
+        <mxCell id="gcs_raw" value="&lt;b&gt;Cloud Storage&lt;/b&gt;&lt;br&gt;Raw Data Bucket&lt;br&gt;&lt;font color=&#39;#888&#39;&gt;gs://expiper-raw/*&lt;/font&gt;" style="shape=mxgraph.gcp2.cloud_storage;html=1;whiteSpace=wrap;fontSize=10;fillColor=#E1BEE7;strokeColor=#AB47BC;verticalLabelPosition=bottom;verticalAlign=top;imageWidth=40;imageHeight=40;" vertex="1" parent="1">
+          <mxGeometry x="70" y="160" width="190" height="90" as="geometry"/>
+        </mxCell>
+
+        <!-- BigQuery -->
+        <mxCell id="bigquery" value="&lt;b&gt;BigQuery&lt;/b&gt;&lt;br&gt;Feature Store /&lt;br&gt;Structured Data&lt;br&gt;&lt;font color=&#39;#888&#39;&gt;expiper.features.*&lt;/font&gt;" style="shape=mxgraph.gcp2.bigquery;html=1;whiteSpace=wrap;fontSize=10;fillColor=#E1BEE7;strokeColor=#AB47BC;verticalLabelPosition=bottom;verticalAlign=top;imageWidth=40;imageHeight=40;" vertex="1" parent="1">
+          <mxGeometry x="70" y="300" width="190" height="100" as="geometry"/>
+        </mxCell>
+
+        <!-- External APIs -->
+        <mxCell id="ext_api" value="&lt;b&gt;External APIs&lt;/b&gt;&lt;br&gt;Streaming / Batch&lt;br&gt;Ingestion" style="shape=mxgraph.gcp2.cloud_pubsub;html=1;whiteSpace=wrap;fontSize=10;fillColor=#E1BEE7;strokeColor=#AB47BC;verticalLabelPosition=bottom;verticalAlign=top;imageWidth=40;imageHeight=40;" vertex="1" parent="1">
+          <mxGeometry x="70" y="450" width="190" height="90" as="geometry"/>
+        </mxCell>
+
+        <!-- ========================== -->
+        <!-- SWIM-LANE: KUBEFLOW        -->
+        <!-- ========================== -->
+        <mxCell id="lane_kfp" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E3F2FD;strokeColor=#90CAF9;arcSize=6;dashed=1;opacity=40;" vertex="1" parent="1">
+          <mxGeometry x="330" y="100" width="350" height="500" as="geometry"/>
+        </mxCell>
+        <mxCell id="lane_kfp_label" value="KUBEFLOW PIPELINES  (GKE)" style="text;html=1;align=center;fontStyle=1;fontSize=11;fontColor=#1565C0;" vertex="1" parent="1">
+          <mxGeometry x="380" y="108" width="250" height="20" as="geometry"/>
+        </mxCell>
+
+        <!-- Data Validation -->
+        <mxCell id="data_val" value="&lt;b&gt;Data Validation&lt;/b&gt;&lt;br&gt;&lt;font color=&#39;#888&#39;&gt;TensorFlow Data&lt;br&gt;Validation (TFDV)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#BBDEFB;strokeColor=#42A5F5;fontSize=10;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="360" y="155" width="140" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- Feature Engineering -->
+        <mxCell id="feat_eng" value="&lt;b&gt;Feature Engineering&lt;/b&gt;&lt;br&gt;&lt;font color=&#39;#888&#39;&gt;Apache Beam /&lt;br&gt;Dataflow transforms&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#BBDEFB;strokeColor=#42A5F5;fontSize=10;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="520" y="155" width="140" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- Train Component -->
+        <mxCell id="train_comp" value="&lt;b&gt;Training Component&lt;/b&gt;&lt;br&gt;&lt;font color=&#39;#888&#39;&gt;Custom container&lt;br&gt;(PyTorch / TF / XGB)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#BBDEFB;strokeColor=#42A5F5;fontSize=10;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="360" y="260" width="140" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- HPT Component -->
+        <mxCell id="hpt_comp" value="&lt;b&gt;Hyperparameter&lt;br&gt;Tuning&lt;/b&gt;&lt;br&gt;&lt;font color=&#39;#888&#39;&gt;Vertex AI Vizier&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#BBDEFB;strokeColor=#42A5F5;fontSize=10;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="520" y="260" width="140" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- Evaluate Component -->
+        <mxCell id="eval_comp" value="&lt;b&gt;Model Evaluation&lt;/b&gt;&lt;br&gt;&lt;font color=&#39;#888&#39;&gt;TFMA / custom metrics&lt;br&gt;Sliced analysis&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#BBDEFB;strokeColor=#42A5F5;fontSize=10;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="360" y="365" width="140" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- Conditional Gate -->
+        <mxCell id="gate" value="&lt;b&gt;Quality Gate&lt;/b&gt;&lt;br&gt;&lt;font color=&#39;#888&#39;&gt;Metric thresholds&lt;br&gt;+ approval&lt;/font&gt;" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFF9C4;strokeColor=#FBC02D;fontSize=10;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="520" y="355" width="130" height="80" as="geometry"/>
+        </mxCell>
+
+        <!-- Pipeline DAG Orchestrator -->
+        <mxCell id="kfp_dag" value="&lt;b&gt;KFP Pipeline DAG&lt;/b&gt;&lt;br&gt;&lt;font color=&#39;#888&#39;&gt;Argo Workflows&lt;br&gt;on GKE Autopilot&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#90CAF9;strokeColor=#1E88E5;fontSize=10;arcSize=12;fontColor=#0D47A1;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="410" y="480" width="200" height="55" as="geometry"/>
+        </mxCell>
+
+        <!-- ========================== -->
+        <!-- SWIM-LANE: VERTEX AI       -->
+        <!-- ========================== -->
+        <mxCell id="lane_vertex" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#A5D6A7;arcSize=6;dashed=1;opacity=40;" vertex="1" parent="1">
+          <mxGeometry x="720" y="100" width="360" height="500" as="geometry"/>
+        </mxCell>
+        <mxCell id="lane_vertex_label" value="VERTEX AI  (Managed Services)" style="text;html=1;align=center;fontStyle=1;fontSize=11;fontColor=#2E7D32;" vertex="1" parent="1">
+          <mxGeometry x="780" y="108" width="240" height="20" as="geometry"/>
+        </mxCell>
+
+        <!-- Vertex Experiments -->
+        <mxCell id="vx_experiments" value="&lt;b&gt;Vertex AI Experiments&lt;/b&gt;&lt;hr&gt;• Run tracking&lt;br&gt;• Params &amp;amp; metrics logging&lt;br&gt;• Artifact lineage&lt;br&gt;• Comparison dashboard" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#C8E6C9;strokeColor=#66BB6A;fontSize=10;align=left;spacingLeft=10;arcSize=8;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="750" y="140" width="200" height="110" as="geometry"/>
+        </mxCell>
+
+        <!-- Vertex Metadata -->
+        <mxCell id="vx_metadata" value="&lt;b&gt;ML Metadata Store&lt;/b&gt;&lt;br&gt;&lt;font color=&#39;#888&#39;&gt;Artifacts · Executions&lt;br&gt;Contexts · Lineage&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#C8E6C9;strokeColor=#66BB6A;fontSize=10;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="970" y="155" width="90" height="80" as="geometry"/>
+        </mxCell>
+
+        <!-- Vertex Training -->
+        <mxCell id="vx_training" value="&lt;b&gt;Vertex AI Training&lt;/b&gt;&lt;hr&gt;• Custom jobs (GPU/TPU)&lt;br&gt;• Distributed training&lt;br&gt;• Pre-built containers" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#C8E6C9;strokeColor=#66BB6A;fontSize=10;align=left;spacingLeft=10;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="750" y="280" width="200" height="85" as="geometry"/>
+        </mxCell>
+
+        <!-- Model Registry -->
+        <mxCell id="vx_registry" value="&lt;b&gt;Model Registry&lt;/b&gt;&lt;br&gt;&lt;font color=&#39;#888&#39;&gt;Versioned models&lt;br&gt;+ metadata labels&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#C8E6C9;strokeColor=#66BB6A;fontSize=10;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="750" y="400" width="140" height="65" as="geometry"/>
+        </mxCell>
+
+        <!-- Vertex Endpoints -->
+        <mxCell id="vx_endpoint" value="&lt;b&gt;Vertex AI Endpoints&lt;/b&gt;&lt;br&gt;&lt;font color=&#39;#888&#39;&gt;Online / Batch prediction&lt;br&gt;A/B traffic splitting&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#C8E6C9;strokeColor=#66BB6A;fontSize=10;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="750" y="500" width="170" height="65" as="geometry"/>
+        </mxCell>
+
+        <!-- GCS Artifacts -->
+        <mxCell id="gcs_artifacts" value="&lt;b&gt;Cloud Storage&lt;/b&gt;&lt;br&gt;&lt;font color=&#39;#888&#39;&gt;Model artifacts&lt;br&gt;gs://expiper-artifacts/*&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#C8E6C9;strokeColor=#66BB6A;fontSize=10;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="930" y="400" width="130" height="65" as="geometry"/>
+        </mxCell>
+
+        <!-- ========================== -->
+        <!-- SWIM-LANE: MONITORING      -->
+        <!-- ========================== -->
+        <mxCell id="lane_mon" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF3E0;strokeColor=#FFB74D;arcSize=6;dashed=1;opacity=40;" vertex="1" parent="1">
+          <mxGeometry x="1120" y="100" width="200" height="500" as="geometry"/>
+        </mxCell>
+        <mxCell id="lane_mon_label" value="MONITORING &amp; CI/CD" style="text;html=1;align=center;fontStyle=1;fontSize=11;fontColor=#E65100;" vertex="1" parent="1">
+          <mxGeometry x="1145" y="108" width="150" height="20" as="geometry"/>
+        </mxCell>
+
+        <!-- Model Monitoring -->
+        <mxCell id="model_mon" value="&lt;b&gt;Model Monitoring&lt;/b&gt;&lt;br&gt;&lt;font color=&#39;#888&#39;&gt;Data drift&lt;br&gt;Prediction skew&lt;br&gt;Feature attribution&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFE0B2;strokeColor=#FB8C00;fontSize=10;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="1145" y="155" width="150" height="80" as="geometry"/>
+        </mxCell>
+
+        <!-- Cloud Monitoring -->
+        <mxCell id="cloud_mon" value="&lt;b&gt;Cloud Monitoring&lt;/b&gt;&lt;br&gt;&lt;font color=&#39;#888&#39;&gt;Latency · Errors&lt;br&gt;Resource utilisation&lt;br&gt;Alerting policies&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFE0B2;strokeColor=#FB8C00;fontSize=10;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="1145" y="275" width="150" height="80" as="geometry"/>
+        </mxCell>
+
+        <!-- Cloud Build CI/CD -->
+        <mxCell id="cicd" value="&lt;b&gt;Cloud Build&lt;/b&gt;&lt;br&gt;&lt;font color=&#39;#888&#39;&gt;CI/CD triggers&lt;br&gt;Pipeline compilation&lt;br&gt;Container builds&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFE0B2;strokeColor=#FB8C00;fontSize=10;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="1145" y="400" width="150" height="80" as="geometry"/>
+        </mxCell>
+
+        <!-- Source Repo -->
+        <mxCell id="source_repo" value="&lt;b&gt;GitHub / CSR&lt;/b&gt;&lt;br&gt;&lt;font color=&#39;#888&#39;&gt;expiper repo&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFE0B2;strokeColor=#FB8C00;fontSize=10;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="1145" y="520" width="150" height="50" as="geometry"/>
+        </mxCell>
+
+        <!-- ========================== -->
+        <!-- SWIM-LANE: CONSUMERS       -->
+        <!-- ========================== -->
+        <mxCell id="lane_cons" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FCE4EC;strokeColor=#F48FB1;arcSize=6;dashed=1;opacity=40;" vertex="1" parent="1">
+          <mxGeometry x="1360" y="100" width="200" height="500" as="geometry"/>
+        </mxCell>
+        <mxCell id="lane_cons_label" value="CONSUMERS" style="text;html=1;align=center;fontStyle=1;fontSize=11;fontColor=#C62828;" vertex="1" parent="1">
+          <mxGeometry x="1400" y="108" width="120" height="20" as="geometry"/>
+        </mxCell>
+
+        <!-- Data Scientist -->
+        <mxCell id="user_ds" value="&lt;b&gt;Data Scientists&lt;/b&gt;&lt;br&gt;&lt;font color=&#39;#888&#39;&gt;Notebooks · SDK&lt;br&gt;Experiment analysis&lt;/font&gt;" style="shape=mxgraph.basic.smiley;html=1;whiteSpace=wrap;fontSize=10;fillColor=#F8BBD0;strokeColor=#EC407A;verticalLabelPosition=bottom;verticalAlign=top;imageWidth=30;imageHeight=30;" vertex="1" parent="1">
+          <mxGeometry x="1385" y="155" width="150" height="80" as="geometry"/>
+        </mxCell>
+
+        <!-- ML Engineer -->
+        <mxCell id="user_mle" value="&lt;b&gt;ML Engineers&lt;/b&gt;&lt;br&gt;&lt;font color=&#39;#888&#39;&gt;Pipeline management&lt;br&gt;Model deployment&lt;/font&gt;" style="shape=mxgraph.basic.smiley;html=1;whiteSpace=wrap;fontSize=10;fillColor=#F8BBD0;strokeColor=#EC407A;verticalLabelPosition=bottom;verticalAlign=top;imageWidth=30;imageHeight=30;" vertex="1" parent="1">
+          <mxGeometry x="1385" y="300" width="150" height="80" as="geometry"/>
+        </mxCell>
+
+        <!-- Downstream Apps -->
+        <mxCell id="downstream" value="&lt;b&gt;Downstream Apps&lt;/b&gt;&lt;br&gt;&lt;font color=&#39;#888&#39;&gt;REST / gRPC&lt;br&gt;prediction clients&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8BBD0;strokeColor=#EC407A;fontSize=10;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="1385" y="460" width="150" height="65" as="geometry"/>
+        </mxCell>
+
+        <!-- ========================== -->
+        <!-- EDGES — Data Flow          -->
+        <!-- ========================== -->
+
+        <!-- Data sources → Kubeflow -->
+        <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#7B1FA2;strokeWidth=1.5;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="gcs_raw" target="data_val">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#7B1FA2;strokeWidth=1.5;exitX=1;exitY=0.3;entryX=0;entryY=0.5;" edge="1" parent="1" source="bigquery" target="feat_eng">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e2b" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#7B1FA2;strokeWidth=1.5;dashed=1;exitX=1;exitY=0.5;entryX=0;entryY=0.8;" edge="1" parent="1" source="ext_api" target="feat_eng">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Kubeflow internal -->
+        <mxCell id="e3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#1565C0;strokeWidth=1.5;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="data_val" target="train_comp">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#1565C0;strokeWidth=1.5;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="feat_eng" target="hpt_comp">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#1565C0;strokeWidth=1.5;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="train_comp" target="eval_comp">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e5b" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#1565C0;strokeWidth=1.5;exitX=0;exitY=1;entryX=1;entryY=0;" edge="1" parent="1" source="hpt_comp" target="eval_comp">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e6" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#1565C0;strokeWidth=1.5;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="eval_comp" target="gate">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Kubeflow → Vertex AI -->
+        <mxCell id="e7" value="log metrics" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#2E7D32;strokeWidth=1.5;dashed=1;dashPattern=6 3;exitX=1;exitY=0.3;entryX=0;entryY=0.5;fontSize=9;fontColor=#2E7D32;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="train_comp" target="vx_experiments">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e8" value="submit job" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#2E7D32;strokeWidth=1.5;exitX=1;exitY=0.7;entryX=0;entryY=0.5;fontSize=9;fontColor=#2E7D32;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="train_comp" target="vx_training">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e8b" value="tune" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#2E7D32;strokeWidth=1.5;dashed=1;dashPattern=6 3;exitX=1;exitY=0.5;entryX=0;entryY=0.3;fontSize=9;fontColor=#2E7D32;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="hpt_comp" target="vx_training">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Gate → Model Registry -->
+        <mxCell id="e9" value="promote" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#2E7D32;strokeWidth=2;exitX=1;exitY=0.5;entryX=0;entryY=0.5;fontSize=9;fontColor=#2E7D32;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="gate" target="vx_registry">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Vertex internal -->
+        <mxCell id="e10" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#2E7D32;strokeWidth=1.5;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="vx_training" target="vx_registry">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="850" y="385"/>
+              <mxPoint x="820" y="385"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e11" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#2E7D32;strokeWidth=1.5;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="vx_registry" target="vx_endpoint">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e12" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#2E7D32;strokeWidth=1.5;dashed=1;dashPattern=4 2;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="vx_registry" target="gcs_artifacts">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_meta" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#2E7D32;strokeWidth=1;dashed=1;dashPattern=3 3;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="vx_experiments" target="vx_metadata">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Vertex → Monitoring -->
+        <mxCell id="e13" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#E65100;strokeWidth=1.5;dashed=1;dashPattern=6 3;exitX=1;exitY=0.3;entryX=0;entryY=0.5;" edge="1" parent="1" source="vx_endpoint" target="model_mon">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1110" y="510"/>
+              <mxPoint x="1110" y="195"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e14" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#E65100;strokeWidth=1.5;dashed=1;dashPattern=6 3;exitX=1;exitY=0.7;entryX=0;entryY=0.5;" edge="1" parent="1" source="vx_endpoint" target="cloud_mon">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1120" y="540"/>
+              <mxPoint x="1120" y="315"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- CI/CD → Kubeflow -->
+        <mxCell id="e15" value="trigger pipeline" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#FB8C00;strokeWidth=1.5;exitX=0;exitY=0.5;entryX=1;entryY=0.5;fontSize=9;fontColor=#E65100;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="cicd" target="kfp_dag">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1130" y="440"/>
+              <mxPoint x="1130" y="620"/>
+              <mxPoint x="700" y="620"/>
+              <mxPoint x="700" y="508"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Source repo → CI/CD -->
+        <mxCell id="e16" value="push" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#FB8C00;strokeWidth=1.5;exitX=0.5;exitY=0;entryX=0.5;entryY=1;fontSize=9;fontColor=#E65100;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="source_repo" target="cicd">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Monitoring → retrain (feedback loop) -->
+        <mxCell id="e17" value="retrain trigger" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#C62828;strokeWidth=1.5;dashed=1;dashPattern=8 4;exitX=0;exitY=1;entryX=0.8;entryY=1;fontSize=9;fontColor=#C62828;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="model_mon" target="kfp_dag">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1135" y="250"/>
+              <mxPoint x="1135" y="640"/>
+              <mxPoint x="570" y="640"/>
+              <mxPoint x="570" y="535"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Consumers -->
+        <mxCell id="e18" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#C62828;strokeWidth=1.5;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="vx_experiments" target="user_ds">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1350" y="195"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e19" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#C62828;strokeWidth=1.5;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="cloud_mon" target="user_mle">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1350" y="315"/>
+              <mxPoint x="1350" y="340"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e20" value="predictions" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#C62828;strokeWidth=1.5;exitX=1;exitY=0.8;entryX=0;entryY=0.5;fontSize=9;fontColor=#C62828;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="vx_endpoint" target="downstream">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1350" y="548"/>
+              <mxPoint x="1350" y="493"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- KFP DAG → pipeline components (orchestration) -->
+        <mxCell id="e_orch1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#1E88E5;strokeWidth=1;dashed=1;dashPattern=2 2;exitX=0.25;exitY=0;entryX=0.5;entryY=1;" edge="1" parent="1" source="kfp_dag" target="eval_comp">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_orch2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#1E88E5;strokeWidth=1;dashed=1;dashPattern=2 2;exitX=0.75;exitY=0;entryX=0.5;entryY=1;" edge="1" parent="1" source="kfp_dag" target="gate">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- ========================== -->
+        <!-- LEGEND                     -->
+        <!-- ========================== -->
+        <mxCell id="legend_box" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FAFAFA;strokeColor=#BDBDBD;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="40" y="640" width="440" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend_title" value="Legend" style="text;html=1;align=left;fontStyle=1;fontSize=11;fontColor=#424242;" vertex="1" parent="1">
+          <mxGeometry x="55" y="648" width="60" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="leg1" value="" style="endArrow=classic;strokeColor=#7B1FA2;strokeWidth=1.5;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="60" y="685" as="sourcePoint"/>
+            <mxPoint x="110" y="685" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="leg1_t" value="Data ingestion" style="text;html=1;align=left;fontSize=9;fontColor=#424242;" vertex="1" parent="1">
+          <mxGeometry x="115" y="677" width="80" height="16" as="geometry"/>
+        </mxCell>
+        <mxCell id="leg2" value="" style="endArrow=classic;strokeColor=#1565C0;strokeWidth=1.5;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="60" y="703" as="sourcePoint"/>
+            <mxPoint x="110" y="703" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="leg2_t" value="Pipeline flow" style="text;html=1;align=left;fontSize=9;fontColor=#424242;" vertex="1" parent="1">
+          <mxGeometry x="115" y="695" width="80" height="16" as="geometry"/>
+        </mxCell>
+        <mxCell id="leg3" value="" style="endArrow=classic;strokeColor=#2E7D32;strokeWidth=1.5;dashed=1;dashPattern=6 3;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="210" y="685" as="sourcePoint"/>
+            <mxPoint x="260" y="685" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="leg3_t" value="Vertex AI integration" style="text;html=1;align=left;fontSize=9;fontColor=#424242;" vertex="1" parent="1">
+          <mxGeometry x="265" y="677" width="100" height="16" as="geometry"/>
+        </mxCell>
+        <mxCell id="leg4" value="" style="endArrow=classic;strokeColor=#C62828;strokeWidth=1.5;dashed=1;dashPattern=8 4;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="210" y="703" as="sourcePoint"/>
+            <mxPoint x="260" y="703" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="leg4_t" value="Feedback / retrain loop" style="text;html=1;align=left;fontSize=9;fontColor=#424242;" vertex="1" parent="1">
+          <mxGeometry x="265" y="695" width="120" height="16" as="geometry"/>
+        </mxCell>
+        <mxCell id="leg5" value="" style="rounded=1;fillColor=#FFF9C4;strokeColor=#FBC02D;" vertex="1" parent="1">
+          <mxGeometry x="395" y="678" width="16" height="16" as="geometry"/>
+        </mxCell>
+        <mxCell id="leg5_t" value="Decision gate" style="text;html=1;align=left;fontSize=9;fontColor=#424242;" vertex="1" parent="1">
+          <mxGeometry x="415" y="677" width="80" height="16" as="geometry"/>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
